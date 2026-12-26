@@ -1,0 +1,7 @@
+source,target,group,value
+A,B,East,1
+B,A,East,2
+A,C,West,3
+C,D,West,
+E,F,East,4
+A,B,West,5

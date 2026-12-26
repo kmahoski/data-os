@@ -1,0 +1,48 @@
+name: DataOS
+options:
+  deploymentTarget:
+    macOS: '14.0'
+    iOS: '17.0'
+packages:
+  DataOSCore:
+    path: DataOSCore
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CURRENT_PROJECT_VERSION: '1'
+    MARKETING_VERSION: '0.1.0'
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Data OS
+targets:
+  DataOSMac:
+    type: application
+    platform: macOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kmahoski.dataos.mac
+    dependencies:
+      - package: DataOSCore
+        product: DataOSCore
+  DataOSMobile:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kmahoski.dataos.mobile
+        TARGETED_DEVICE_FAMILY: '1,2'
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - package: DataOSCore
+        product: DataOSCore
+schemes:
+  DataOSMac:
+    build:
+      targets:
+        DataOSMac: all
+  DataOSMobile:
+    build:
+      targets:
+        DataOSMobile: all

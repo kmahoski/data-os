@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Data OS \u00b7 Web dev on 3000",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "apps/web",
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 Web tests",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "apps/web",
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 Web build",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "apps/web",
+        "run",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 TypeScript",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "apps/web",
+        "run",
+        "typecheck"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 Reference tests",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--test",
+        "tests/reference.test.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 Swift tests",
+      "type": "process",
+      "command": "swift",
+      "args": [
+        "test",
+        "--package-path",
+        "apps/apple/DataOSCore"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Data OS \u00b7 Generate Apple project",
+      "type": "process",
+      "command": "xcodegen",
+      "args": [
+        "generate",
+        "--spec",
+        "apps/apple/project.yml"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
